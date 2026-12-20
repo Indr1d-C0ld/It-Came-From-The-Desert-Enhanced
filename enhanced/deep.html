@@ -1,0 +1,21 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sottoterra</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100e15;color:#ffe2ae;font:16px/1.4 monospace}main{max-width:1180px;margin:auto;padding:2vw}header,.row,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-top:4px solid #ec864a;padding:12px 0}h1{font:italic 900 clamp(25px,4vw,47px)/1 sans-serif;letter-spacing:-.05em;color:#ffb360;text-shadow:3px 3px #8f3734;margin:0;text-transform:uppercase}
+small,label{font-size:13px;color:#8ee9d5;letter-spacing:.04em}button,input{font:inherit;background:#282535;color:#ffe9bc;padding:9px 12px;border:1px solid #605268;border-radius:3px;cursor:pointer}button:hover:enabled,button:focus-visible{color:#ffb561;border-color:#ffb561}button:disabled{opacity:.55}
+article{display:grid;grid-template-columns:2.55fr 1fr;border:1px solid #594354;background:#1a1723}aside{padding:14px;background:#201d2d;display:flex;flex-direction:column;gap:9px}
+canvas{display:block;width:100%;image-rendering:pixelated;cursor:crosshair;touch-action:manipulation}figure{position:relative;margin:0}section{padding:10px 15px}
+h2,b{color:#ffbc71;margin:0;font-size:17px}p{margin:5px 0}#radar{border:2px solid #4e675f}#flare,#action{background:#ffb567;color:#1b1218;font-weight:bold}#flare:hover:enabled,#action:hover:enabled{color:black;background:#ffdd97}nav button{flex:1}
+#message{min-height:2.7em}#alarm{color:#f99}aside p{font-size:14px;color:#c5b7ad}#hud{padding:8px 14px;background:#272131}#hud strong{font-size:17px;color:#8ee9d5}footer{margin-top:12px}input{width:7.7em}#notice{color:#b4eddf}#pauseScreen{position:absolute;inset:0;background:#100c19c9;display:grid;place-items:center;text-align:center;padding:18px}#pauseScreen div{max-width:450px}#pauseScreen h2{font-size:24px}#pauseScreen p{margin:12px 0}
+[hidden]{display:none!important}@media(max-width:760px){article{display:block}main{padding:8px}header{padding:8px 0}button{font-size:14px;padding:8px}#hud{font-size:13px;padding:6px}#hud strong{font-size:14px}aside{display:grid;grid-template-columns:1fr 1fr;padding:9px;gap:6px}aside p{font-size:13px}#radar{grid-row:span 3}section{padding:9px}#message{font-size:14px}#pauseScreen{padding:4px}#pauseScreen p{font-size:13px;margin:6px}#pauseScreen h2{font-size:20px}}
+</style>
+<main><header><div><small id="brand"></small><h1></h1></div><div class="row"><button id="audio"></button><button id="lang"></button><button id="pause"></button></div></header>
+<article><div><div id="hud" class="row"><strong id="level"></strong><span id="life"></span><span id="fuel"></span><b id="alarm"></b></div>
+<figure><canvas id="world" width="320" height="200"></canvas><div id="pauseScreen" hidden><div><h2></h2><p></p><button id="action"></button></div></div></figure>
+<section><nav><button id="guide"></button><button id="flare"></button><button id="use"></button></nav><p id="message" aria-live="polite"></p></section></div>
+<aside><div class="row"><b id="head"></b><small id="distance"></small></div><canvas id="radar" width="400" height="250"></canvas>
+<small id="legend"></small><button id="sos" hidden style="background:#3a2540;color:#ffbfd5;border-color:#c67894"></button><small id="radio" hidden></small><h2 id="goal"></h2><p id="mission"></p><p id="keys"></p><small id="notice"></small></aside></article>
+<footer><form><label for="seed"></label> <input id="seed" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" required><button id="new"></button></form>
+<div class="row"><button id="save"></button><button id="load"></button><button id="exit" hidden></button></div></footer></main>
+<script>/*DEEP*/</script></html>

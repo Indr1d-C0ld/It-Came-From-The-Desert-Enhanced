@@ -1,0 +1,23 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lame al drive-in</title><style>
+*{box-sizing:border-box}body{margin:0;background:#100e18;color:#ffe7c0;font:16px/1.45 monospace}main{width:min(1120px,96%);margin:2vh auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-top:4px solid #ee8953;padding:12px 0}h1{font:italic 900 clamp(26px,4vw,45px)/1 sans-serif;text-transform:uppercase;letter-spacing:-.05em;color:#ffb360;text-shadow:3px 3px #8f3734;margin:0}small,label{color:#8fe5ce;letter-spacing:.06em}article{display:grid;grid-template-columns:minmax(0,790px) minmax(270px,1fr);background:#201e2e;border:1px solid #584254}aside,section{padding:16px}section{background:#191724}canvas{display:block;width:100%;image-rendering:pixelated}button,input{font:inherit;background:#302939;color:#ffe8bc;border:1px solid #735668;border-radius:3px;padding:8px 11px}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.42;cursor:default}button:hover:enabled,button:focus-visible,button.held{border-color:#ffb360;color:#ffb360}input{width:7.5em}h2{font-size:21px;color:#ffb360;margin:8px 0}p{margin:12px 0}nav{display:flex;gap:7px;margin:12px 0}nav button{flex:1;padding:13px 3px;touch-action:none;user-select:none}#brake{background:#562431;color:#ffd2ae}#go{background:#ffb05d;color:#18101d;font-weight:bold;width:100%}#keys{color:#ebbfa9;font-size:14px}footer{margin-top:12px}#meter{height:20px;position:relative;background:#462333;border:2px solid #785162;margin:12px 0}#zone,#needle{position:absolute;height:100%;background:#319e93}#needle{width:5px;height:26px;top:-5px;background:#ffe5a0;box-shadow:0 0 0 2px #191724}#brief{color:#9fe0d4}
+[hidden]{display:none!important}@media(max-width:800px){article{display:block}main{margin:6px auto}aside,section{padding:9px}body{font-size:14px}p,nav{margin:7px 0}header{padding:7px 0}}
+#controls{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px}
+#controls button{padding:9px 3px}#controls button:nth-child(-n+2){border-color:#5baca6;color:#9be7d4}
+#controls button:nth-child(n+3){border-color:#b26c46;color:#ffbf77}
+#bars{background:#12111c;padding:8px 14px}#bars b{color:#ffb360}
+#signal{height:5px;background:#47334c;margin:12px 0}#bar{height:100%;background:#ff9859}
+#go{margin:8px 0}#report{min-height:44px;color:#a6e9d8}#rules{font-size:14px;color:#c4b8cb}
+@media(max-width:800px){#controls{grid-template-columns:1fr 1fr}#controls button{padding:8px 1px}#report{min-height:22px}#bars{padding:6px}aside{padding:12px}}
+</style>
+<main><header><div><small id="brand"></small><h1></h1></div><div class="row"><button id="sound"></button><button id="lang"></button><button id="pause"></button></div></header>
+<article><div><div id="bars" class="row"><b id="us"></b><small id="round"></small><b id="them"></b></div>
+<canvas width="320" height="200"></canvas>
+<section><div class="row"><b id="energy"></b><small id="mode"></small></div><div id="signal"><div id="bar"></div></div>
+<div id="controls"><button data-m="1"></button><button data-m="2"></button><button data-m="4"></button><button data-m="5"></button></div>
+<div id="report" aria-live="polite"></div></section></div>
+<aside><small id="label"></small><h2></h2><p id="story"></p><button id="go"></button><button id="clock"></button><p id="rules"></p><small id="keys"></small></aside></article>
+<footer><form><label></label> <input type="text" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" required><select id="opponent" style="background:#302939;color:#ffe8bc;padding:8px;font:inherit"><option value="ice">Ice</option><option value="other"></option></select> <button id="new"></button></form>
+<div class="row"><button id="save"></button><button id="load"></button><button id="leave"></button></div></footer><p id="notice"></p></main>
+<script>/*BLADES*/</script></html>

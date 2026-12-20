@@ -1,0 +1,13 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La strada del ritorno</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ffdfaf;background:#110e18;font:16px/1.45 monospace}main{max-width:1120px;padding:14px;margin:auto}header,footer,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{margin-bottom:14px}h1{font:italic 900 clamp(28px,5vw,55px)/1 Georgia;margin:0 auto 0 0;color:#ffad62;text-shadow:2px 3px #882939}article{display:grid;grid-template-columns:2fr 1fr;gap:18px}canvas{display:block;width:100%;image-rendering:pixelated;outline:1px solid #b9845f}aside{background:#211925;padding:12px;border-top:3px solid #e08453}b{color:#8adbc9}button,input{font:inherit;background:#322330;color:#ffe4b9;border:1px solid #a36956;padding:8px;cursor:pointer}button:enabled:hover,button:focus-visible{background:#763a37;outline:1px solid #ffbd7b}button:disabled{opacity:.5;cursor:default}#pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}#pad button{color:#94edda;border-color:#589788;font-size:19px}#stats{background:#2c1e28;padding:8px;color:#ffd69a}#map{max-width:310px;margin:auto;touch-action:manipulation}#report{color:#ffc081}footer{margin-top:12px}input{width:12ch}p{margin:9px 0}#exit{background:#753537} [hidden]{display:none}
+@media(max-width:780px){article{display:block}main{padding:7px}body{font-size:14px}aside{padding:9px}button{padding:6px}header{margin-bottom:8px}#pad{margin:6px 0}#map{max-width:230px}aside{display:flex;flex-direction:column}#map{order:1}#help{order:2}}
+#pad{grid-template-columns:repeat(4,1fr) 2fr}#portrait{height:94px;width:auto;outline:none;margin:0 auto 10px}#view{cursor:crosshair;touch-action:manipulation}@media(max-width:780px){#pad button{font-size:16px}#portrait{float:left;height:55px;margin:6px 12px}}
+</style>
+<main><header><h1></h1><button id="motion"></button><button id="sound"></button><button id="lang"></button></header>
+<article><div><canvas id="view" width="320" height="200"></canvas><div id="stats"></div>
+<div id="pad"><button>↑</button><button>→</button><button>↓</button><button>←</button><button></button></div><b id="report"></b></div>
+<aside><canvas id="portrait"></canvas><b id="goal"></b><p id="help"></p><p id="extra"></p><button id="exit"></button></aside></article>
+<footer><form><input type="number" min="0" max="999999" required value="195707" aria-label="Seed"> <button id="new"></button></form></footer></main>
+<script>/*CHASE*/</script></html>

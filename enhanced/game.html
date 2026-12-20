@@ -1,0 +1,127 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Segnale 57 • Il primo sciame</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09081a;color:#ffe8b5;font:clamp(15px,1.9vw,20px)/1.35 monospace;display:grid;min-height:100svh;place-items:center}
+main{width:min(100%,1080px,111vh);background:#15132a;border:2px solid #554467;box-shadow:0 12px 50px #000}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:.6em;flex-wrap:wrap}
+header,footer{padding:.45em 1em;color:#93e5d6;font-size:.8em}header b{font:bold 1.45em monospace;color:#ffb05b;letter-spacing:.1em}footer{background:#100e21}
+figure{margin:0;position:relative}img{width:100%;display:block;image-rendering:pixelated}
+section{padding:.75em 1em;border-top:3px solid #db7359}
+h1{font-size:.87em;color:#ffad6e;letter-spacing:.1em;margin:0;text-transform:uppercase}
+p{margin:.4em 0 .75em;min-height:2.7em}
+button,input{font:inherit;color:inherit;background:#28213e;border:2px outset #79638b;padding:.38em .6em;cursor:pointer}
+button:hover,button:focus-visible,button.lit{background:#ffbf69;color:#180e26;border-color:#fff3bf}
+nav button{flex:1;white-space:nowrap}nav button:disabled{opacity:.42;pointer-events:none}
+input{width:7.7em;cursor:text}figure button{position:absolute;transform:translate(-50%,-50%);background:#120f25;color:#ffe8a2;border:2px solid currentColor;box-shadow:3px 3px #100c21;font-weight:bold;padding:.05em .4em}
+figure button:disabled{visibility:hidden}
+details{margin-top:.45em;color:#9be0d9;font-size:.85em}summary{cursor:pointer}li{margin:.4em}
+@media(max-width:680px){nav button{flex:1 1 43%}main{width:100%}header,footer{padding:.5em}section{padding:.65em}}
+</style>
+<main><header><b>SEGNALE 57</b><span>ARIZONA • 18 LUG 1957</span><strong id="clock"></strong><button id="motion">Ⅱ</button><button id="lang">English</button></header>
+<figure><img alt="Stazione di servizio, mulino e grotta sotto una meteora verde" src="scena.png"><canvas width="640" height="360" style="position:absolute;inset:0;width:100%;image-rendering:pixelated;pointer-events:none"></canvas><div id="pins"></div></figure>
+<section><h1 id="title"></h1><p id="story" aria-live="polite"></p><nav></nav><details hidden><summary>Taccuino</summary><ol></ol></details></section>
+<footer><form><label>Pellicola <input maxlength="6" pattern="[0-9]{1,6}" required inputmode="numeric" value="195707"></label> <button>Avvia</button></form><button id="next">Nuova pellicola ↻</button></footer></main>
+<script>
+const $=s=>document.querySelector(s),T=(it,en)=>italian?it:en
+let italian=true,historyOfMoves=[],places,where,names,tools,tests,tracks,ends,won
+function language(){
+ document.documentElement.lang=T('it','en')
+ document.title=T('Segnale 57 • Il primo sciame','Signal 57 • The First Swarm')
+ $('header b').textContent=T('SEGNALE 57','SIGNAL 57')
+ $('header span').textContent=T('ARIZONA • 18 LUG 1957','ARIZONA • JUL 18 1957')
+ $('summary').textContent=T('Taccuino','Notebook')
+ $('img').alt=T('Stazione di servizio, mulino e grotta sotto una meteora verde','Gas station, windmill and cave beneath a green meteor')
+ $('label').firstChild.data=T('Pellicola ','Reel ')
+ $('form button').textContent=T('Avvia','Start')
+ $('#next').textContent=T('Nuova pellicola ↻','New reel ↻')
+ $('#lang').textContent=T('English','Italiano')
+ $('#motion').title=T('Animazioni','Motion')
+ places=['Pompe','Mulino','Grotta'],where=['sotto le pompe','sotto il mulino','nella grotta'],
+names=['Nora','Joe','Betty','Ray'],tools=['Sirena','Fari','Motore'],
+tests=['Quando suona la sirena, le antenne si piegano e le bestie si ritirano.','Un colpo di abbaglianti. Le formiche si coprono gli occhi e arretrano.','Al minimo del motore le zampe cedono. Appena lo spengo, ripartono.'],
+tracks=['La benzina ribolle. Sotto il cemento, migliaia di zampe.','Le pale sono ferme. Eppure l’asse vibra come un diapason.','Dal fondo della galleria sale un odore acre di acido.'],
+ends=['La sirena ulula.','I fari bucano la polvere.','Il motore scuote la terra.']
+if(!italian){
+ places=['Pumps','Windmill','Cave']
+ where=['beneath the pumps','beneath the windmill','in the cave']
+ tools=['Siren','Headlights','Engine']
+ tests=['When the siren wails, their antennae curl up and the creatures retreat.','I flash the high beams. The ants shield their eyes and back away.','Their legs buckle when the engine idles. I cut the ignition and they’re on the move again.']
+ tracks=['The gas is bubbling. Thousands of legs beneath the concrete.','The blades are still. Yet the shaft vibrates like a tuning fork.','A sharp smell of acid rises from deep inside the tunnel.']
+ ends=['The siren wails.','The headlights cut through the dust.','The engine shakes the ground.']
+ }
+}
+$('#lang').onclick=()=>{
+ const actions=historyOfMoves.slice(),open=$('details').open,entry=$('input').value
+ italian=!italian;language();start(reel);actions.forEach(choose)
+ $('details').open=open;$('input').value=entry
+}
+language()
+let witness, reel,nest,weak,person,roles,visited,notes,phase,saved,origin,delay
+function start(n){
+ historyOfMoves=[];won=false;reel=n;let x=n+1
+ function roll(k){x=(Math.imul(x,1664525)+1013904223)>>>0;return Math.floor(x/4294967296*k)}
+ nest=roll(3);weak=roll(3);person=names[roll(4)];roles=[0,1,2]
+ for(let i=2;i;i--){let j=roll(i+1);[roles[i],roles[j]]=[roles[j],roles[i]]}
+ delay=roll(2)?T('Il vento copre le urla.','The wind drowns out the screams.'):T('La radio gracchia il mio nome.','My name crackles over the radio.')
+ witness=roll(2);saved=false;notes=[];visited=[];phase=0
+ $('input').value=String(reel).padStart(6,'0');history.replaceState(null,"","#"+$("input").value)
+ $('details').open=false
+ draw(T('Il primo sciame','The First Swarm'),T('Una scia verde. Poi la voce di '+person+' alla radio. «Formiche grandi come camion! Sono in trappola!» Ho tre mosse prima che lo sciame raggiunga la città.',`A green streak. Then ${person} on the radio. “Ants the size of trucks! I’m trapped!” I’ve got three moves before the swarm reaches town.`))
+}
+function choose(i){
+ historyOfMoves.push(i)
+ if(phase===0){
+ if(i===3){return attack()}
+ if(visited.includes(i))return
+ visited.push(i)
+ let clue
+ if(roles[i]===0)clue=tracks[i]+T(' Il sismografo localizza il nido '+where[nest]+'.',` The seismograph puts the nest ${where[nest]}.`)
+ if(roles[i]===1)clue=tests[weak]
+ if(roles[i]===2){clue=person+T(' è qui, sotto una trave. ',` is pinned under a beam. `)+(visited.length===3?T('È troppo tardi per sollevarla.','It’s too late to lift it.'):T('Posso usare il cric. Mi costerà una mossa.','I can use the jack. It’ll cost me one move.'))}
+ notes.push(places[i]+' — '+clue)
+ if(visited.length===3)return attack(clue)
+ if(roles[i]===2)phase=1
+ return draw(places[i],clue)
+ }
+ if(phase===1){
+ saved=i===0;phase=0
+ if(saved)visited.push(-1)
+ let msg=saved?T('Sollevo la trave col cric. '+person+' sale sul camion.',`I jack up the beam. ${person} climbs into the truck.`):delay+T(' Lascio indietro '+person+'.',` I leave ${person} behind.`)
+ if(saved){
+  const knows=visited.length===3?1-roles[visited[0]]:witness
+  msg+=knows===0?T(' «Ho visto la regina sparire '+where[nest]+'!»',` “I saw the queen disappear ${where[nest]}!”`):T(' «Le ho viste fuggire. Il trucco è questo: '+tools[weak].toLowerCase()+'!»',` “I saw them run. Use the ${tools[weak].toLowerCase()}!”`)
+  if(visited.length===2)msg+=T(' Rimane una pista: '+places[roles.indexOf(1-knows)]+'.',` One lead left. ${places[roles.indexOf(1-knows)]}.`)
+ }
+ notes.push(msg)
+ return visited.length===3?attack(msg):draw(T('Conto alla rovescia','Countdown'),msg)
+ }
+ if(phase===2){origin=i;phase=3;return draw(places[i],T('Punto il camion verso l’ingresso. La terra si apre. Quale diversivo uso per respingerle?','I steer the truck toward the entrance. The ground splits open. How do I drive them back?'))}
+ if(phase===3){
+ phase=4
+ let win=won=origin===nest&&i===weak
+ let text=origin!==nest?T('Ho sbagliato posto. Lo sciame spunta '+where[nest]+' e invade la strada.',`Wrong place. The swarm emerges from the nest ${where[nest]} and floods the road.`):i!==weak?ends[i]+T(' Non rallentano. La prima fila rovescia il camion.',` They don’t slow down. The front rank overturns the truck.`):ends[i]+T(' Lo sciame rifluisce nel nido. La città ha guadagnato una notte.',` The swarm retreats into the nest. We’ve bought the town one more night.`)
+ return draw(win?(saved?T('Due superstiti','Two Survivors'):T('Il prezzo del silenzio','The Price of Silence')):T('La strada è perduta','The Road Is Lost'),text+(saved?T(' '+person+' trasmette le coordinate alla pattuglia.',` ${person} radios the coordinates to the patrol.`):T(' Di '+person+' rimane solo la voce sul nastro.',` All I have left of ${person} is a voice on tape.`))+T('  •  Nido '+where[nest]+' · Difesa efficace — ',`  •  Nest ${where[nest]} · Effective defense — `)+tools[weak])
+ }
+ start(i? (reel+1)%1000000:reel)
+}
+function attack(msg=''){phase=2;draw(T('L’assedio','The Siege'),msg+T(' Dove si trova il nido?',' Where is the nest?'))}
+function draw(title,text){
+ $('#title').textContent=title;$('#story').textContent=text
+ $('#clock').textContent='18:'+String(30+visited.length*5).padStart(2,'0')+'  •  '+(phase<2?(3-visited.length)+(visited.length===2?T(' MOSSA',' MOVE'):T(' MOSSE',' MOVES')):phase===4?T('FINE','END'):T('ASSALTO','SIEGE'))
+ $('details').hidden=!notes.length;$('ol').replaceChildren(...notes.map(s=>{let l=document.createElement('li');l.textContent=s;return l}))
+ $('nav').replaceChildren();$('#pins').replaceChildren()
+ let opts=[places.concat(T('Assalto','Attack')),[T('Salva ','Rescue ')+person,T('Prosegui','Move on')],places,tools,[T('Rigioca','Replay'),T('Prossima','Next')]][phase]
+ opts.forEach((s,i)=>{
+ let b=document.createElement('button');b.textContent=(i+1)+' · '+s;b.disabled=phase===0&&(visited.includes(i)||(i===3&&!visited.length));b.onclick=()=>choose(i);$('nav').append(b)
+ if((phase===0||phase===2)&&i<3){
+ let pin=b.cloneNode();pin.textContent=i+1;pin.title=s;pin.setAttribute('aria-label',s);pin.style.left=[27,76,94][i]+'%';pin.style.top=[63,50,62][i]+'%';pin.onclick=b.onclick;$('#pins').append(pin)
+ for(let [a,z] of [[pin,b],[b,pin]]){a.onmouseenter=()=>z.classList.add('lit');a.onmouseleave=()=>z.classList.remove('lit')}
+ }
+ })
+}
+$('form').onsubmit=e=>{e.preventDefault();start(Number($('input').value))}
+$('#next').onclick=()=>start(Math.floor(Math.random()*1000000))
+onkeydown=e=>{if(e.target.tagName!=='INPUT'&&!e.repeat&&/^[1-4]$/.test(e.key))$('nav').children[Number(e.key)-1]?.click()}
+onhashchange=()=>{if(/^#\d{1,6}$/.test(location.hash)&&Number(location.hash.slice(1))!==reel)start(Number(location.hash.slice(1)))}
+start(/^#\d{1,6}$/.test(location.hash)?Number(location.hash.slice(1)):195707)
+</script><script src="motion.js"></script></html>

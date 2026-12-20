@@ -1,0 +1,33 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’ultima onda</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100f18;color:#f9e5bc;font:16px/1.45 ui-monospace,monospace}
+main{width:min(1120px,96%);margin:2vh auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-top:4px solid #ec864a;padding:14px 0}h1{font:italic 900 clamp(28px,4vw,47px)/1 sans-serif;letter-spacing:-.05em;text-transform:uppercase;color:#ffb360;text-shadow:3px 3px #8f3734;margin:0}
+small,summary,label,#stamp{font-size:13px;letter-spacing:.07em;color:#91d6ce}#stamp{font-weight:bold}
+button,input,select{font:inherit;background:#282535;color:#ffe9bc;padding:8px 11px;border:1px solid #605268;border-radius:3px;cursor:pointer}
+button:hover:enabled,button:focus-visible,select:focus{border-color:#ffb561;background:#3a3042}button:disabled{opacity:.55;cursor:default}
+article{display:grid;grid-template-columns:1.55fr 1fr;border:1px solid #584254;background:#1a1826}
+figure{margin:0;background:black;position:relative}canvas{display:block;width:100%;image-rendering:pixelated}
+figcaption{position:absolute;bottom:10px;left:12px;padding:4px 10px;background:#100e19e8;color:#ffeab9;border-left:3px solid #ffab5d}
+aside{padding:18px;border-left:1px solid #584254;background:#201e2e}#time{font-size:24px;color:#ffbd69;font-weight:bold}
+section{padding:16px 21px}p{margin:6px 0}h2{font-size:19px;color:#ffb867;margin:0}
+nav{display:grid;gap:7px;margin:12px 0}nav button{display:flex;justify-content:space-between;text-align:left;gap:8px;align-items:center}
+nav small{letter-spacing:0;text-align:right}#clock{display:flex;gap:3px;margin:6px 0 16px}i{height:6px;flex:1;background:#ffb669}i.past{background:#554256}
+#send{background:#f9a058;font-weight:bold;color:#20121c;width:100%;padding:11px}#send:hover:enabled{background:#ffcb83}
+#notes{margin:8px 0;color:#a8e1da;padding-left:1.2em;font-size:14px}#notes li{margin:.5em 0}
+#rx{padding:12px;background:#12131f;border:1px solid #49425e;margin:12px 0}#rx canvas{height:56px}input[type=range]{width:100%;accent-color:#ef974d;padding:0}
+footer{padding:12px 0}footer input{width:7em}#log{padding:12px 20px;background:#1b1925}summary{cursor:pointer}#log p{border-bottom:1px solid #443549;padding:6px}
+[hidden]{display:none!important}
+@media(max-width:760px){article{display:block}aside{border:0;border-top:1px solid #584254}body{font-size:15px}header{gap:16px}section,aside{padding:12px}button{padding:8px}main{margin:8px auto}}
+</style>
+<main><header><div><div id="stamp"></div><h1></h1></div><div class="row"><button id="sound"></button><button id="motion"></button><button id="lang"></button></div></header>
+<article><div><figure><canvas id="view" width="320" height="200"></canvas><figcaption></figcaption></figure>
+<section aria-live="polite"><h2></h2><p id="line"></p><ul id="notes"></ul></section></div>
+<aside><div class="row"><b id="time"></b><small id="limit"></small></div><div id="clock"></div>
+<div id="brief"></div><nav></nav><div id="rx" hidden><label for="target" id="aim"></label> <select id="target"></select><canvas id="wave" width="270" height="56"></canvas><div class="row"><label for="dial" id="tune"></label><output></output></div><input id="dial" type="range" min="0" max="8" step="1"></div>
+<button id="send"></button><button id="back" hidden></button><p><small id="hint"></small></p></aside></article>
+<details id="log"><summary></summary><div></div></details>
+<footer><form><label for="seed"></label> <input id="seed" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" required> <button id="restart"></button></form>
+<div class="row"><button id="save"></button><button id="load"></button><button id="new"></button></div></footer><small id="status" role="status"></small></main>
+<script>/*BUNDLE*/</script></html>

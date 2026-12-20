@@ -1,0 +1,8 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Desert / MovE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d0a19;color:#ffdfae;font:16px/1.5 monospace;display:grid;min-height:100svh;place-items:center}main{width:min(100%,1080px,130vh);padding:14px}header,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:12px}b{color:#ffb551;font-size:1.35em}canvas{width:100%;display:block;image-rendering:pixelated;background:black}button,select{background:#251d34;color:#ffe4ad;border:1px solid #79638b;padding:7px;font:inherit;cursor:pointer}button:hover,button:focus{color:#211631;background:#ffb551}input{width:100%;accent-color:#ffa354;margin:15px 0}output{color:#88dac8}p{color:#c6b8d4;font-size:14px}
+</style><main><header><b>DESERT / MovE</b><span>AMIGA · OPEN / !OPN</span><select id="style" aria-label="Palette"><option value="vga">VGA · 256</option><option value="amiga">Amiga · 32</option></select><button id="sfx"></button><button id="lang">English</button></header>
+<canvas width="320" height="200"></canvas>
+<input type="range" min="0" max="490" id="time" aria-label="Timeline">
+<footer><button id="play"></button><button id="back">−1</button><button id="forward">+1</button><select aria-label="Scene" id="scene"></select><select id="fps" aria-label="FPS"><option>12</option><option selected>25</option><option>50</option></select> FPS <output></output></footer><p id="caption"></p></main>
+<script src="opening.js"></script><script src="move.js"></script></html>

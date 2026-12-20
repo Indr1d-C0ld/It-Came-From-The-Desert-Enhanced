@@ -1,0 +1,39 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atlante del nido</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100e18;color:#ffdfa3;font:16px/1.45 monospace}main{margin:9vh auto;max-width:640px;padding:20px}button{background:#272134;color:#ffe7b0;border:1px solid #bc7956;font:inherit;padding:9px;cursor:pointer}button:focus-visible,button:hover{border-color:#9dfeda;color:#9dfeda}dialog{border:1px solid #a36952;background:#100e18;width:min(99vw,1220px);max-width:99vw;height:97svh;max-height:97svh;padding:0}dialog::backdrop{background:#0b0810ee}h1{color:#86e2d0}iframe{display:block;width:100%;height:100%;border:0}
+</style>
+<main><h1></h1><p></p><button id="go"></button> <button id="new"></button> <button id="lang"></button> <button id="motion"></button></main><dialog></dialog>
+<script>
+/*ATLAS*/
+const $=q=>document.querySelector(q),portal=$('dialog'),T=(a,b)=>it?a:b
+let it=true,moving=!matchMedia('(prefers-reduced-motion: reduce)').matches,audio=false,aiming=false
+const state={seed:827,phase:2,guards:0,county:{help:0,backups:0},survey:{seen:Array(6).fill(true)}}
+function site(i){return placeTable[i][it?'it':'en']}
+function labels(){
+ document.documentElement.lang=T('it','en')
+ document.title=$('h1').textContent=T('Atlante del nido','Nest atlas')
+ $('p').textContent=T('Prova libera • Tutti i rilievi disponibili. Nessun bonus della campagna. Scegli due gallerie, poi segui la pista dorata. La deviazione rosa porta al minatore o alla radio.','Free play • All surveys available. No campaign bonuses. Choose two tunnels and follow the gold trail. Pink marks the miner or radio detour.')
+ $('#go').textContent=T('Scegli il percorso','Pick a route')+' • '+state.seed
+ $('#lang').textContent=T('EN','IT')
+ $('#new').textContent=T('Nuova pellicola','New reel')
+ $('#motion').textContent=moving?T('Ferma mappe','Pause maps'):T('Anima mappe','Animate maps')
+}
+function launchExpedition(plan){
+ const f=document.createElement('iframe')
+ const cfg={plan,it,audio,seed:state.seed,cans:0,bonus:0,support:0,run:'atlas-'+state.seed+'-'+plan.pair}
+ f.title=T('Sottoterra','Underground')
+ f.srcdoc=expeditionPage.replace('<script>',()=>'<script>window.expedition='+JSON.stringify(cfg)+';')
+ portal.replaceChildren(f);portal.showModal();f.focus()
+}
+window.finishExpedition=(source,result,italian,sound)=>{
+ if(source!==portal.firstChild?.contentWindow)return
+ portal.close();portal.replaceChildren();it=italian;audio=sound;labels()
+ if(result)$('p').textContent=result===1?T('Sei fuori. La regina è sepolta.','You made it out. The queen is buried.'):T('Il segnale si è spento nelle gallerie.','The signal faded in the tunnels.')
+}
+portal.oncancel=e=>e.preventDefault()
+$('#go').onclick=openSurvey
+$('#new').onclick=()=>{state.seed=Math.floor(Math.random()*1000000);labels();openSurvey()}
+$('#lang').onclick=()=>{it=!it;labels()}
+$('#motion').onclick=()=>{moving=!moving;labels()}
+labels()
+</script></html>

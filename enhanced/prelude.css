@@ -1,0 +1,9 @@
+#prelude #sub{padding:14px 18px;font-size:18px;background:#291c28;border-bottom:2px solid #995242;min-height:112px}
+#sub b,#slug{letter-spacing:.13em;text-transform:uppercase;font-size:14px}
+#choices button{width:100%;margin-bottom:12px;padding:12px;text-align:left;background:#452333;border-left:4px solid #ec8c55}
+#choices button:hover{background:#713530}
+#choices small{display:block;color:#9adbc9;padding-top:5px}
+#footnote{color:#d6ad96;font-size:14px}
+#prelude aside{padding:18px}
+#prelude .row{margin-top:12px}
+@media(max-width:780px){#prelude #sub{padding:8px;font-size:15px;min-height:80px}#prelude aside{padding:10px}#choices button{margin-bottom:6px;padding:8px}#prelude h1{width:100%}}
