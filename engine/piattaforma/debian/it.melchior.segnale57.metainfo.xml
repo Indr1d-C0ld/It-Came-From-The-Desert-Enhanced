@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>it.melchior.segnale57</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>Segnale 57</name>
+  <summary>A tribute to It Came from the Desert, in pixel art</summary>
+  <summary xml:lang="it">Un tributo a It Came from the Desert, in pixel art</summary>
+  <description>
+    <p>Nevada, 1951: a meteor falls near Lizard Breath and something starts digging. Investigate, win people over, fight, fly and drive before the fifteen days run out. Offline, in Italian and English. The original Amiga disks are required and are not included.</p>
+    <p xml:lang="it">Nevada, 1951: una meteora cade vicino a Lizard Breath e qualcosa comincia a scavare. Si indaga, si convince la gente, si combatte, si vola e si guida prima che finiscano i quindici giorni. Senza rete, in italiano e in inglese. Servono i dischi Amiga originali, che non sono compresi.</p>
+  </description>
+  <launchable type="desktop-id">it.melchior.segnale57.desktop</launchable>
+  <url type="homepage">https://github.com/Indr1d-C0ld/Segnale-57</url>
+  <url type="bugtracker">https://github.com/Indr1d-C0ld/Segnale-57/issues</url>
+  <developer id="io.github.indr1d_c0ld"><name>Indr1d-C0ld</name></developer>
+  <content_rating type="oars-1.1"><content_attribute id="violence-fantasy">moderate</content_attribute></content_rating>
+  <screenshots><screenshot type="default"><image>https://raw.githubusercontent.com/Indr1d-C0ld/Segnale-57/v@VERSIONE@/docs/immagini/valle.png</image></screenshot></screenshots>
+  <releases><release version="@VERSIONE@" date="@DATA@"/></releases>
+</component>

@@ -1,0 +1,11 @@
+# nome #rrggbb
+testo #ffc060
+spento #b07830
+titolo #ffe0a0
+acqua #ffd070
+pagina #140c04
+buio #0a0602
+bordo #6c4418
+bianco #fff0d0
+tasto #241608
+tasto-vivo #54340c

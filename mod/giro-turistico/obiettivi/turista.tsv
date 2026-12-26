@@ -1,0 +1,3 @@
+# le colonne sono spiegate in data/obiettivi.tsv; la riga @ sceglie la categoria col suo nome italiano
+@	La valle	The valley
+turista	una:viaggi	12,25,40	Cartolina|Rullino finito|Guida turistica	Postcard|Film used up|Tour guide	Fai {n} viaggi in una sola pellicola.	Make {n} trips in a single reel.		cartello 0 0 *1.2|camion 0 0 *1.2|coppa 0 0 *1.2

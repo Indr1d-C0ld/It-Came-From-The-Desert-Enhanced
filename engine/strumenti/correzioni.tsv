@@ -1,0 +1,52 @@
+# Correzioni ai testi estratti: chiave, lingua, che cosa c’è, che cosa ci va. estrai.mjs si ferma se una riga non trova più il suo testo
+luogo.6	en	Cook's	Cook’s
+luogo.13	en	PumpStation	Pump Station
+luogo.14	en	PumpStation	Pump Station
+luogo.15	en	PumpStation	Pump Station
+luogo.18	en	S.W.	Southwest
+luogo.19	en	N.E.	Northeast
+cap.10.t	en	Moult	Molt
+filo.2.path.1	en	armoury	armory
+filo.3.return.1	en	millimetre	millimeter
+lavoro.29	en	rumours	rumors
+lavoro.32	it	Aiuta Ken di pattuglia	Vai di pattuglia con Ken
+kbug.14	en	towards	toward
+kbug.25	en	towards	toward
+kbug.30	en	towards	toward
+gente.19.4	en	rota	roster
+nastro.0.t	en	Flight without lights	Flight Without Lights
+nastro.1.t	en	message	Message
+nastro.2.t	en	The midnight well	The Midnight Well
+sala.0.t	en	Still on air	Still on the Air
+sala.1.t	en	Late edition	Late Edition
+sala.2.t	en	Molten glass	Molten Glass
+sfida.sterza	en	final show down	final showdown
+lama.invito	en	saw-bones	sawbones
+lama.invito	en	swiss cheese out'a	Swiss cheese outta
+lama.estrae	en	switch-blade	switchblade
+volo.perso	it	Louie mi disse di tornare domani. Avrebbe cercato	Louie mi disse di tornare l’indomani: avrebbe cercato
+ricovero.0	it	È stato fortunato che l’abbiano trovata, Doc. Qualunque cosa abbia affrontato, ha vinto lei!	È una fortuna che l’abbiano trovata, Doc. Con qualunque cosa se la sia vista, ha avuto la peggio!
+ricovero.0	en	Doc....I'm	Doc... I'm
+ricovero.0	en	know about.... Dr.	know about... Dr.
+ricovero.4	en	master sargeant	master sergeant
+ricovero.4	en	That sargeant	That sergeant
+ricovero.5	it	Farfugliava «non di nuovo».	Farfugliava: “Non di nuovo”.
+ricovero.5	it	quasi svenuto	quasi privo di sensi
+ricovero.5	en	"not again"	‘not again’
+ricovero.7	en	came too	came to
+ricovero.9	en	tommorow	tomorrow
+ricovero.12	en	tommorow	tomorrow
+radio.0	en	JD's	J.D.'s
+radio.5	en	tressel	trestle
+elmer.10	en	flamethower	flamethrower
+elmer.11	en	a..a..while	a-a-while
+elmer.11	en	f-f-lame thrower	f-f-flamethrower
+elmer.12	en	f-f-lame thrower	f-f-flamethrower
+elmer.14	en	Your welcome	You're welcome
+nettuno.cava	en	Greg....I so glad	Greg... I'm so glad
+nettuno.casa.1	en	exhausted she was	exhausted. She was
+nettuno.sede.1	en	I...I....	I... I...
+nettuno.sede.3	en	Ah, yes...well...come	Ah, yes... well... come
+nettuno.casa.0	en	a column of ants...ants	a column of ants... ants
+nettuno.casa.0	en	I'm so...scared, Greg...I'm	I'm so... scared, Greg... I'm
+nettuno.bob.0	en	friend...the	friend... the

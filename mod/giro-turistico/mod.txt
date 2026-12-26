@@ -1,0 +1,6 @@
+nome = Giro turistico
+name = Sightseeing
+autore = Scenario 12
+versione = 1.0
+descrizione = Quattro luoghi con il nome che gli danno in paese, e tre obiettivi in più per chi si gode la valle invece di salvarla. È l’esempio per le parole e per gli obiettivi.
+description = Four places with the names the townsfolk use, and three more achievements for those who enjoy the valley instead of saving it. This is the example for words and achievements.

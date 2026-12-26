@@ -46,3 +46,11 @@ __pycache__/
 /enhanced/*.gif
 /enhanced/*.webm
 /enhanced/*.log
+/engine/build*/
+/tools/deps/
+/data/estratti/
+/originali
+*.adf
+*.ADF
+*.mid
+*.MID

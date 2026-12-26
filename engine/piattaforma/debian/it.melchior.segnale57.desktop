@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Segnale 57
+GenericName=Desert monster adventure
+GenericName[it]=Avventura nel deserto del 1951
+Comment=Fifteen days to save a Nevada town: a tribute to It Came from the Desert
+Comment[it]=Quindici giorni per salvare un paese del Nevada: un tributo a It Came from the Desert
+Exec=/usr/games/segnale57
+Icon=it.melchior.segnale57
+Terminal=false
+Categories=Game;AdventureGame;
+Keywords=desert;ants;adventure;amiga;1951;deserto;formiche;avventura;
+StartupWMClass=segnale57

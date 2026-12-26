@@ -1,0 +1,42 @@
+SEGNALE 57 @VERSIONE@
+
+ITALIANO
+
+Come si avvia
+  Estrai tutta la cartella dal pacchetto, poi apri @PROGRAMMA@. Le cartelle data e mod
+  devono restare accanto.@AVVISO@
+
+I dischi originali
+  Il gioco non contiene i file di It Came from the Desert (Cinemaware, 1989).
+  La prima volta chiede i tre dischi della versione Amiga, in formato .adf, anche dentro
+  uno .zip: si trascina la cartella sulla finestra o la si sceglie con il pulsante. Se ci sono
+  anche i file .MID della versione DOS, si hanno anche quelle musiche.
+  In alternativa si mettono in una cartella chiamata "originali" accanto al programma.
+  Si fa una volta sola e niente esce dal computer.
+
+Dove stanno partite, impostazioni e mod
+  @CASA@
+
+Tasti
+  Frecce, Invio e mouse per tutto   F1 come si gioca   F10 impostazioni   F11 schermo intero
+
+ENGLISH
+
+How to start
+  Extract the whole folder and open @PROGRAMMA@. Keep the data and mod folders next to it.@NOTICE@
+
+The original disks
+  The game does not contain the files of It Came from the Desert (Cinemaware, 1989).
+  On first run it asks for the three disks of the Amiga version, in .adf format, zipped or
+  not: drop the folder on the window or pick it with the button. With the .MID files of the
+  DOS version you get that music as well. You can also put everything in a folder named
+  "originali" next to the program. It is done once, and nothing leaves your computer.
+
+Keys
+  Arrows, Enter and mouse for everything   F1 how to play   F10 settings   F11 full screen
+
+Saves, settings and mods
+  @CASA@
+
+Licenza / License: GPL-3.0 (LICENSE.txt, licenze/)
+https://github.com/Indr1d-C0ld/Segnale-57

@@ -1,0 +1,6 @@
+nome = Strade buone
+name = Good roads
+autore = Scenario 12
+versione = 1.0
+descrizione = La contea ha asfaltato: si viaggia in tre quarti del tempo, e giornale, laboratorio e ufficio del sindaco restano aperti fino a sera. Più tempo per ascoltare la gente. È l’esempio per le regole.
+description = The county paved the roads: travel takes three quarters of the time, and the newspaper, the lab and the mayor’s office stay open into the evening. More time to listen to people. This is the rules example.

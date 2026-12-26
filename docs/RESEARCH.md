@@ -1,6 +1,8 @@
 # From the Amiga clock to the night watch
 
-[English overview](../README.md) · [Guida italiana](../README.it.md)
+[English](../README.en.md) · [Italiano](../README.md)
+
+These probes belong to the HTML/JavaScript prototype (episode 042). The `npm` commands work in the [`v0.42.0`](https://github.com/Indr1d-C0ld/Segnale-57/tree/v0.42.0) tag, which still has the build files.
 
 ## Two kinds of evidence
 

@@ -1,0 +1,6 @@
+# quanto durano i viaggi, in percento
+strade 75
+# luogo numero apre chiude
+luogo 26 7 22   # laboratorio dell’Università Platt
+luogo 33 7 22   # Lizard Breath Star
+luogo 34 8 21   # ufficio del sindaco

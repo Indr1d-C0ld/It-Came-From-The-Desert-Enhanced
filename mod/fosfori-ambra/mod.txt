@@ -1,0 +1,6 @@
+nome = Fosfori ambra
+name = Amber phosphors
+autore = Scenario 12
+versione = 1.0
+descrizione = Scritte e riquadri come su un vecchio monitor a fosfori ambra. È l’esempio più corto: un solo file, colori/interfaccia.txt.
+description = Text and panels like an old amber monitor. The shortest example: a single file, colori/interfaccia.txt.

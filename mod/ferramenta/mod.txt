@@ -1,0 +1,6 @@
+nome = Ferramenta di Lizard Breath
+name = Lizard Breath hardware
+autore = Scenario 12
+versione = 1.0
+descrizione = Suoni nuovi per i pulsanti e per l’orologio, fatti con due molle e un barattolo. È l’esempio per i suoni.
+description = New sounds for the buttons and the clock, made with two springs and a tin can. This is the sound example.
