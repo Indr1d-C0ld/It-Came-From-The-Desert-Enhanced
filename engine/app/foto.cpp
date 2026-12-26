@@ -54,6 +54,10 @@ static void scrivi(const char* file, const Tela& t, const Tavolozza& p) {
   if (!f) throw std::runtime_error(std::string("non riesco a scrivere ") + file);
 }
 
+// Le coordinate in un vettore: fra graffe si calcolano da sinistra a destra con ogni compilatore, e il pilota fa le stesse partite anche su Windows
+using Mirino = std::array<int, 2>;
+static void clic(Gioco& g, const Mirino& p) { g.clic(p[0], p[1]); }
+static void muovi(Gioco& g, const Mirino& p) { g.muovi(p[0], p[1]); }
 static void preme(Gioco& g, char k) {
   if (k >= '1' && k <= '9') g.premi(static_cast<Tasto>(static_cast<int>(Tasto::n1) + k - '1'));
   else if (k == 'm') g.premi(Tasto::mappa);
@@ -621,11 +625,11 @@ static int prova(int quante) {
       for (int k = 0; k < 120 && g.volo(); ++k) {
         for (int m = 0; m < 14; ++m) { if (k % 3 == 0) g.tieni(m % 4 ? Tasto::sinistra : Tasto::su, true); g.passo(); g.tieni(Tasto::sinistra, false); g.tieni(Tasto::su, false); }
         preme(g, "uhfrgss^<>_jj"[dado(13)]);
-        if (k % 4 == 0) { preme(g, 'm'); g.disegna(t, p); g.clic(60 + static_cast<int>(dado(840)), 40 + static_cast<int>(dado(420))); preme(g, 's'); }
+        if (k % 4 == 0) { preme(g, 'm'); g.disegna(t, p); clic(g, {60 + static_cast<int>(dado(840)), 40 + static_cast<int>(dado(420))}); preme(g, 's'); }
         g.disegna(t, p, .5f); g.prendi_suoni();
       }
       for (int k = 0; k < 400 && !g.album(); ++k) {     // se il caso non ha inquadrato niente, si salta sulla carta finché c'è un luogo da fotografare
-        preme(g, 'm'); g.disegna(t, p); g.clic(60 + static_cast<int>(dado(840)), 40 + static_cast<int>(dado(420)));
+        preme(g, 'm'); g.disegna(t, p); clic(g, {60 + static_cast<int>(dado(840)), 40 + static_cast<int>(dado(420))});
         for (int m = 0; m < 14; ++m) g.passo();
         preme(g, 's');
       }
@@ -700,7 +704,7 @@ static int prova(int quante) {
       if (const auto* d = g.discesa()) {               // sottoterra: il pilota, con qualche disturbo
         if (d->stato().esito) { g.disegna(t, p); esiti.insert(d->stato().esito); preme(g, '1'); continue; }
         if (dado(9) == 0) { g.tieni(Tasto::destra, true); g.passo(); g.tieni(Tasto::destra, false); }
-        if (dado(9) == 0) g.clic(static_cast<int>(dado(LARGO)), 31 + static_cast<int>(dado(430)));
+        if (dado(9) == 0) clic(g, {static_cast<int>(dado(LARGO)), 31 + static_cast<int>(dado(430))});
         if (!g.discesa()) continue;                   // un clic può anche ritirare la spedizione
         if (dado(20) == 0) for (const char k : {'f', 'm', 'l', 'm', 'p', 'p'}) { preme(g, k); g.disegna(t, p); }
         if (dado(20) == 0) {
@@ -847,7 +851,7 @@ static int prova(int quante) {
             if (modo == 4) preme(g, 'm');
           }
           if (modo == 3 && dado(9) == 0) { g.perdi_fuoco(); const int fermo = g.incendio()->stato().tempo; g.passo(); if (g.incendio()->stato().tempo != fermo) { std::fputs("la pausa non ferma il fuoco\n", stderr); return 1; } g.disegna(t, p); preme(g, '1'); }
-          if (dado(7) == 0) { g.disegna(t, p); g.clic(static_cast<int>(dado(LARGO)), 28 + static_cast<int>(dado(428))); }
+          if (dado(7) == 0) { g.disegna(t, p); clic(g, {static_cast<int>(dado(LARGO)), 28 + static_cast<int>(dado(428))}); }
           if (modo == 4 && dado(3) == 0) { g.tieni(Tasto::destra, true); g.passo(); g.passo(); g.tieni(Tasto::destra, false); }
           if (dado(12) == 0) preme(g, "ugfl"[dado(4)]);
           pompiere(g, modo != 1);
@@ -923,7 +927,7 @@ static int prova(int quante) {
             g.disegna(t, p); preme(g, '1');
           }
           if (modo == 3 && dado(9) == 0) { g.perdi_fuoco(); const auto prima = impronta(*g.fronte()); for (int k = 0; k < 200; ++k) g.passo(); if (impronta(*g.fronte()) != prima) { std::fputs("la pausa non ferma il fronte\n", stderr); return 1; } g.disegna(t, p); if (g.schieramento() == 1 && !g.fronte()->stato().esito) preme(g, '1'); }
-          if (modo && dado(6) == 0) { g.muovi(static_cast<int>(dado(LARGO)), 28 + static_cast<int>(dado(460))); g.disegna(t, p); g.clic(static_cast<int>(dado(LARGO)), 28 + static_cast<int>(dado(428))); }
+          if (modo && dado(6) == 0) { muovi(g, {static_cast<int>(dado(LARGO)), 28 + static_cast<int>(dado(460))}); g.disegna(t, p); clic(g, {static_cast<int>(dado(LARGO)), 28 + static_cast<int>(dado(428))}); }
           if (dado(5) == 0) for (const char k : {'g', 'f', 'l', 'j', 'j', '^', '_'}) { preme(g, k); g.disegna(t, p); }
           for (int k = static_cast<int>(dado(3)) * 30; k > 0; --k) { g.passo(); if (k % 8 == 0) g.disegna(t, p); }
           g.prendi_suoni();
@@ -958,7 +962,7 @@ static int prova(int quante) {
             g.disegna(t, p); preme(g, '1');
           }
           if (modo == 3 && dado(15) == 0 && aperto) { g.perdi_fuoco(); const auto prima = impronta(*g.soccorso()); for (int k = 0; k < 60; ++k) g.passo(); if (impronta(*g.soccorso()) != prima) { std::fputs("la pausa non ferma lo sciame\n", stderr); return 1; } g.disegna(t, p); preme(g, '1'); }
-          if (modo && dado(12) == 0) { g.muovi(static_cast<int>(dado(LARGO)), 28 + static_cast<int>(dado(460))); g.disegna(t, p); g.clic(static_cast<int>(dado(LARGO)), 28 + static_cast<int>(dado(428))); for (int k = 0; k < 40; ++k) g.passo(); }
+          if (modo && dado(12) == 0) { muovi(g, {static_cast<int>(dado(LARGO)), 28 + static_cast<int>(dado(460))}); g.disegna(t, p); clic(g, {static_cast<int>(dado(LARGO)), 28 + static_cast<int>(dado(428))}); for (int k = 0; k < 40; ++k) g.passo(); }
           if (dado(12) == 0) for (const char k : {'g', 'l', 'j', 'j', 'g'}) { preme(g, k); g.passo(); g.disegna(t, p); }
           for (int k = static_cast<int>(dado(3)) * 3; k > 0; --k) { g.passo(); g.disegna(t, p, .5f); }
           g.prendi_suoni();
@@ -991,7 +995,7 @@ static int prova(int quante) {
         }
         if (dado(60) == 0) { preme(g, 'p'); preme(g, libera ? '4' : '6'); if (g.fuga()) { std::fputs("non si lascia il reparto\n", stderr); return 1; } continue; }
         if (dado(4) == 0) preme(g, "^_<>s"[dado(5)]);
-        else if (dado(5) == 0) g.clic(static_cast<int>(dado(LARGO)), 31 + static_cast<int>(dado(470)));
+        else if (dado(5) == 0) clic(g, {static_cast<int>(dado(LARGO)), 31 + static_cast<int>(dado(470))});
         else evade(g, i % 2);
         for (int k = 0; k < 5; ++k) g.passo();
         if (g.fuga()) g.disegna(t, p, .5f);
@@ -1025,7 +1029,7 @@ static int prova(int quante) {
           switch (dado(9)) {
             case 0: preme(g, "ug"[dado(2)]); break;
             case 1: preme(g, "^_<>"[dado(4)]); preme(g, '!'); break;
-            case 2: g.clic(static_cast<int>(dado(LARGO)), 380 + static_cast<int>(dado(150))); break;
+            case 2: clic(g, {static_cast<int>(dado(LARGO)), 380 + static_cast<int>(dado(150))}); break;
             case 3: { const int cx = static_cast<int>(dado(LARGO)), cy = static_cast<int>(dado(380)); g.muovi(cx, cy); g.disegna(t, p); g.clic(cx, cy); break; }
             case 4: preme(g, 'e'); g.disegna(t, p); preme(g, 'e'); preme(g, 'a'); g.disegna(t, p); preme(g, 'a'); preme(g, 'l'); break;
             case 5: {
@@ -1050,10 +1054,11 @@ static int prova(int quante) {
         g.carta_valle();
         for (int k = 2 + static_cast<int>(dado(14)); k > 0 && !fuori(); --k) {
           const std::size_t prima = g.campagna().stato().registro.size();
+          for (int chiudi = 0; chiudi < 4 && g.sfogliando(); ++chiudi) g.premi(Tasto::esc);   // un clic a caso può avere aperto le impostazioni
           switch (dado(36)) {
             case 0: preme(g, 'k'); for (int m = 0; m < 9; ++m) g.passo(); g.disegna(t, p); preme(g, static_cast<char>('1' + dado(6))); break;
             case 1: preme(g, 'c'); g.disegna(t, p); preme(g, static_cast<char>('1' + dado(5))); break;
-            case 2: preme(g, 'r'); g.muovi(664 + static_cast<int>(dado(280)), 90 + static_cast<int>(dado(270))); g.disegna(t, p); preme(g, 'e'); break;
+            case 2: preme(g, 'r'); muovi(g, {664 + static_cast<int>(dado(280)), 90 + static_cast<int>(dado(270))}); g.disegna(t, p); preme(g, 'e'); break;
             case 3: for (int m = 0; m < 5; ++m) { preme(g, "^_<>u"[dado(5)]); g.disegna(t, p); } break;
             case 4: case 5: for (int m = 0; m < 3 && !fuori(); ++m) { const int cx = 12 + static_cast<int>(dado(2) ? 250 + dado(120) : dado(640)), cy = 34 + static_cast<int>(dado(2) ? 160 + dado(90) : dado(400)); g.muovi(cx, cy); g.disegna(t, p); g.clic(cx, cy); g.passo(); g.disegna(t, p); } break;
             case 6: preme(g, 's'); break;
@@ -1077,9 +1082,9 @@ static int prova(int quante) {
               if (dado(3) == 0) preme(g, 'p');
               else if (dado(2)) { preme(g, 'p'); preme(g, 'p'); }
               else for (int m = static_cast<int>(dado(3)); m > 0; --m) preme(g, 'g');
-              g.muovi(static_cast<int>(dado(LARGO)), 31 + static_cast<int>(dado(500))); g.disegna(t, p);
+              muovi(g, {static_cast<int>(dado(LARGO)), 31 + static_cast<int>(dado(500))}); g.disegna(t, p);
               preme(g, static_cast<char>('1' + dado(4))); g.disegna(t, p);
-              if (dado(4) == 0) { g.clic(static_cast<int>(dado(LARGO)), static_cast<int>(dado(ALTO))); g.disegna(t, p); }
+              if (dado(4) == 0) { clic(g, {static_cast<int>(dado(LARGO)), static_cast<int>(dado(ALTO))}); g.disegna(t, p); }
               break;
             }
             case 22: case 23: case 24: case 25: case 26: case 27: {      // piste, voci e centralino: si va dove serve e si fa la prima cosa utile
@@ -1174,8 +1179,8 @@ static int prova(int quante) {
         case 1: preme(g, 'j'); break;
         case 2: preme(g, 'l'); break;
         case 3: for (const char k : {'a', 'e', 'e', 'e'}) { preme(g, k); g.disegna(t, p); } break;     // aiuto, scena, menu, scena
-        case 4: g.muovi(static_cast<int>(dado(LARGO)), static_cast<int>(dado(300))); preme(g, 's'); break;
-        case 5: g.clic(620 + static_cast<int>(dado(300)), 390 + static_cast<int>(dado(110))); break;
+        case 4: muovi(g, {static_cast<int>(dado(LARGO)), static_cast<int>(dado(300))}); preme(g, 's'); break;
+        case 5: clic(g, {620 + static_cast<int>(dado(300)), 390 + static_cast<int>(dado(110))}); break;
         case 6: {
           const auto prima = impronta(g.campagna());
           if (!g.salva() || !g.carica() || impronta(g.campagna()) != prima) { std::fputs("salvataggio diverso\n", stderr); return 1; }

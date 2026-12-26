@@ -528,7 +528,7 @@ Saves remember which episodes were active: a game started before an episode exis
 engine/costruisci.sh --prove
 ```
 
-Fifteen of the nineteen tests compare the engine with the JavaScript prototype. They read research tables derived from the originals (`analysis/research` and `enhanced/timetable.json`), which are not included here: building the [`v0.42.0`](https://github.com/Indr1d-C0ld/Segnale-57/tree/v0.42.0) tag with your own Amiga and DOS copies produces them. Without them these tests skip themselves; the application tests only ask for the Amiga disks.
+Fifteen of the twenty tests compare the engine with the JavaScript prototype. They read research tables derived from the originals (`analysis/research` and `enhanced/timetable.json`), which are not included here: building the [`v0.42.0`](https://github.com/Indr1d-C0ld/Segnale-57/tree/v0.42.0) tag with your own Amiga and DOS copies produces them. Without them these tests skip themselves; the application tests only ask for the Amiga disks.
 
 The comparisons play the same games in C++ and with the original JavaScript, and compare the state after every choice, including the ones that must be refused.
 
@@ -542,7 +542,7 @@ The comparisons play the same games in C++ and with the original JavaScript, and
 | duel, fire, flight | 5,000 duels, 1,500 fires, 3,000 flights |
 | convoy, rescue | 6,000 battles, 3,000 rescues, and a way home from 1,539 starts |
 
-Four more tests exercise the application:
+Five more tests exercise the application:
 
 - **ingresso** tries the first run: damaged files, disks one at a time and all together, with and without the MIDI files; the rebuilt resources must match the extracted ones byte for byte.
 - **pagine** checks that the 286 icons are all different, that names and descriptions fit in both languages, that annals add up over 40 interrupted games, and that every piece of music plays and ends.
